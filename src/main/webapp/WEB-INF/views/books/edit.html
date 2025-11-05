@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Update book</title>
+</head>
+<body>
+<form th:method="PATCH" th:action="@{/books/{id}(id=${book.getBook_id()})}" th:object="${book}">
+    <label for="title">Название книги</label>
+    <input type="text" th:field="*{title}" id="title">
+    <div style="color: red" th:if="${#fields.hasErrors('title')}" th:errors="*{title}">Title error</div>
+    <br/>
+    <label for="avtor">Автор книги</label>
+    <input type="text" th:field="*{avtor}" id="avtor">
+    <div style="color: red" th:if="${#fields.hasErrors('avtor')}" th:errors="*{avtor}">Avtor error</div>
+    <br/>
+    <label for="year_book">Год написания книги</label>
+    <input type="text" th:field="*{year_book}" id="year_book">
+    <div style="color: red" th:if="${#fields.hasErrors('year_book')}" th:errors="*{year_book}">Year error</div>
+    <br/>
+    <input type="submit" value="Редактировать!"/>
+</form>
+</body>
+</html>
